@@ -1,27 +1,27 @@
-async function load() {
-    const REQUEST = await fetch("https://api.tvmaze.com/shows");
-    return await REQUEST.json();
+async function loadData() {
+    const RESQUEST = await fetch("https://api.tvmaze.com/shows");
+
+    return await RESQUEST.json(); 
 }
 
-let dados = await load();
+let dados = await loadData()
+console.log(dados)
 
-console.log(dados);
+//mostrado os dados no html
 
 let body = document.querySelector("body");
 
-body.innerHTML = '<div class="container"></div>';
-
-let container = document.querySelector(".container");
-
 dados.forEach(element => {
+    body.innerHTML+=`
+    <div class = "container">
+    <h1>${element.name}</h1>
+    <img src = ${element.image.medium}>
+    <p> ${element.status}</p>
+    <p> ${element.genres}</p>
+    <p> ${element.summary}</p>
+    <p> ${element.language}</p>
 
-    container.innerHTML += `
-        <div class="fruta">
-            <h3>${element.name}</h3>
-            <p>Fruta do tipo ${element.language}</p>
-            <img src="${element.image.medium}">
-            <p>
-        </div>
-    `;
-
+    div
+     
+    `
 });

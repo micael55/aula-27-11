@@ -1,0 +1,21 @@
+body {
+    font-family: Arial;
+    background-color: rgb(71, 71, 231);
+    margin: 0;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.container {
+    text-align: center;
+}
+
+img {
+    width: 150px;
+}
+
+p {
+    color: white;
+}
